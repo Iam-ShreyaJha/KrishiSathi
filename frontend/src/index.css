@@ -1,0 +1,1369 @@
+/*
+======================================================
+MASTER CSS FILE FOR KRISHISATHI LANDING PAGE (FINAL)
+======================================================
+*/
+
+/* ---------------------------------------------------
+1. GLOBAL RESET AND FONT
+------------------------------------------------------ */
+/* Import a modern, bold font (Poppins) */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap');
+
+body {
+    margin: 0;
+    font-family: 'Poppins', Arial, sans-serif;
+    background-color: #f7f7f7;
+}
+
+/* ---------------------------------------------------
+1. GLOBAL STYLES (Unchanged)
+------------------------------------------------------ */
+
+/* Global Button Styles */
+.btn-primary {
+    background-color: #10b981; /* Primary Green color */
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background-color 0.3s;
+}
+
+.btn-primary:hover {
+    background-color: #059669;
+}
+
+.btn-secondary {
+    background-color: #1e3a8a; /* Dark blue color */
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background-color 0.3s;
+}
+
+.btn-secondary:hover {
+    background-color: #172b6a;
+}
+
+/* Global Heading Styles */
+h2 { 
+    font-size: 2.25rem; 
+    font-weight: 800; 
+}
+
+
+/* ---------------------------------------------------
+2. HEADER STYLES (UPDATED FOR TRANSPARENCY)
+------------------------------------------------------ */
+
+/* CRITICAL FIX: Outer Header Container (Now transparent and high z-index) */
+.header-transparent {
+    position: absolute; 
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000; /* Highest z-index to be on top of everything */
+    padding: 20px 0; 
+    background-color: transparent; /* Makes the background transparent */
+}
+
+/* THE MAIN WHITE BOX (Single container for all elements) */
+.navbar-main-box {
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 8px 25px; 
+    
+    /* APPEARANCE */
+    background-color: white; /* Keeps the inner box white */
+    border-radius: 12px; 
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1); 
+    
+    /* LAYOUT */
+    display: flex;
+    justify-content: space-between; 
+    align-items: center;
+}
+
+/* Logo Area and Text Styling */
+.navbar-logo-area {
+    padding: 0;
+    height: 35px; 
+    display: flex;
+    align-items: center;
+}
+
+.navbar-logo {
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: #10b981; 
+    text-decoration: none;
+}
+
+/* Navigation Links and Actions Wrapper */
+.navbar-links-actions-wrapper {
+    display: flex;
+    align-items: center;
+    flex-grow: 1; 
+    justify-content: flex-end; 
+}
+
+/* Main Navigation Links */
+.navbar-links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: space-evenly; 
+    flex-grow: 1; 
+    max-width: 700px; 
+    margin-right: 20px; 
+}
+
+/* Link Text Styling */
+.navbar-link-dark {
+    color: #333; 
+    text-decoration: none;
+    font-size: 1.05rem;
+    font-weight: 500;
+    padding-bottom: 3px;
+    transition: color 0.3s ease, border-bottom 0.3s ease;
+}
+
+.navbar-link-dark:hover {
+    color: #10b981; 
+    border-bottom: 2px solid #10b981; 
+}
+
+/* Login Button Styling */
+.navbar-actions {
+    margin-left: 20px;
+}
+
+.navbar-login-btn-green {
+    background-color: #10b981;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px; 
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: background-color 0.3s ease;
+}
+
+.navbar-login-btn-green:hover {
+    background-color: #059669; 
+}
+
+
+/* --- Header Media Queries --- */
+@media (max-width: 768px) {
+    .navbar-links {
+        display: none; 
+    }
+    .navbar-main-box {
+        justify-content: space-between;
+        padding: 8px 20px;
+    }
+}
+
+
+/* ---------------------------------------------------
+3. HERO SECTION STYLES (Home Page)
+------------------------------------------------------ */
+.hero-section {
+    position: relative;
+    height: 90vh;
+    overflow: hidden;
+    color: white;
+    display: flex;
+    align-items: center;
+    z-index: 5; 
+}
+
+/* Image and Overlay */
+.video-background-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.hero-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; 
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5); 
+    z-index: 2;
+}
+
+/* Foreground Content (Text) */
+.hero-content {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 20px;
+    z-index: 10; 
+    text-align: center;
+}
+
+.hero-headline-style {
+    font-size: 4rem; 
+    font-weight: 700; 
+    line-height: 1.1; 
+    margin-bottom: 15px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.6);
+    color: white;
+}
+
+/* Hero Button Style */
+.btn-hero-primary {
+    background-color: #10b981; 
+    color: white;
+    padding: 12px 30px; 
+    min-width: 250px; 
+    border: none;
+    border-radius: 50px; 
+    cursor: pointer;
+    font-weight: 600; 
+    font-size: 1.1rem; 
+    transition: background-color 0.3s, transform 0.3s;
+}
+
+.btn-hero-primary:hover {
+    background-color: #059669; 
+    transform: scale(1.05); 
+}
+
+/* Typing Animation Cursor */
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+.blinking-cursor {
+    font-weight: 300; 
+    font-size: 4rem; 
+    margin-left: 5px;
+    animation: blink 0.8s infinite;
+}
+
+
+/* ---------------------------------------------------
+4. PRODUCT PLATFORMS STYLES (Core AI Services)
+------------------------------------------------------ */
+.products-section {
+    padding: 80px 20px;
+    background-color: #f7f7f7;
+    text-align: center;
+    position: relative; 
+    overflow: hidden; 
+    z-index: 1;
+
+    /* --- WORLD MAP BACKGROUND STYLES --- */
+    background-image: 
+        linear-gradient(to bottom, rgba(247, 247, 247, 0.9), rgba(247, 247, 247, 0.9)), 
+        url('/worldmap.png'); 
+        
+    background-size: 800px, cover; 
+    background-repeat: no-repeat, no-repeat;
+    background-position: center 50px, center center; 
+}
+
+.products-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative; 
+    z-index: 2; 
+}
+
+.section-title {
+    font-size: 2.25rem;
+    font-weight: 800;
+    color: #1f2937;
+    margin-bottom: 10px;
+}
+
+.section-subtitle {
+    font-size: 1.15rem;
+    color: #4b5563;
+    margin-bottom: 60px;
+}
+
+/* Grid Layout for the 4 boxes */
+.features-grid-4 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px; 
+    margin-top: 40px;
+}
+
+/* Box Styling with Shadow, Hover, and Gradient */
+.product-feature-box {
+    background-image: linear-gradient(135deg, #f0f8ff, #ffffff); 
+    padding: 35px;
+    border-radius: 16px;
+    text-align: left;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05); 
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid #eee;
+}
+
+.product-feature-box:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+/* Header and Icon Styling */
+.feature-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.feature-icon {
+    font-size: 2.5rem;
+    margin-right: 15px;
+    background-color: #f0f4f8; 
+    padding: 10px;
+    border-radius: 8px;
+    line-height: 1;
+}
+
+.product-feature-name {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: #1f2937; 
+}
+
+.product-feature-description {
+    font-size: 0.95rem;
+    color: #4b5563;
+    margin-bottom: 20px;
+    line-height: 1.6;
+}
+
+/* Feature List Styling */
+.product-features-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.product-features-list li {
+    font-size: 0.95rem;
+    color: #333;
+    margin-bottom: 10px;
+    padding-left: 10px;
+    border-left: 3px solid #10b981; 
+}
+
+
+/* ---------------------------------------------------
+5. WHY CHOOSE US STYLES (AI Trust/Reliability)
+------------------------------------------------------ */
+.choose-us-section {
+    padding: 80px 20px;
+    background-color: white;
+}
+
+.choose-us-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.choose-us-title {
+    font-size: 2.25rem;
+    font-weight: 800;
+    color: #1f2937;
+    margin-bottom: 5px;
+}
+
+.choose-us-subtitle {
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: #4b5563;
+    margin-bottom: 60px;
+}
+
+/* Feature Grid Styles */
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+    margin-bottom: 80px;
+}
+
+.feature-card {
+    background-color: #f0fdf4;
+    border: 1px solid #d1fae5;
+    padding: 35px 25px; 
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08); 
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Hover Effects */
+.feature-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+    cursor: pointer;
+}
+
+.feature-icon-container {
+    background-color: #10b981; 
+    border-radius: 50%; 
+    width: 70px; 
+    height: 70px;
+    margin: 0 auto 15px auto; 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.2rem; 
+    color: white; 
+}
+
+.feature-title {
+    font-size: 1.25rem; 
+    font-weight: 700; 
+    color: #10b981;
+    margin-bottom: 15px; 
+    line-height: 1.2;
+}
+
+.feature-description {
+    font-size: 0.9rem;
+    color: #4b5563;
+    line-height: 1.6; 
+}
+
+/* ISO Certification Block (AI Trust Block) */
+.iso-block {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #f0f4f8;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    text-align: left;
+}
+
+.iso-text {
+    flex: 2;
+    padding: 40px;
+}
+
+.iso-title {
+    font-size: 1.75rem;
+    font-weight: 800;
+    color: #1e3a8a;
+    margin-bottom: 15px;
+}
+
+.iso-description {
+    font-size: 1rem;
+    color: #444;
+    margin-bottom: 20px;
+}
+
+.iso-list {
+    list-style: none;
+    padding: 0;
+    font-size: 1rem;
+    color: #333;
+}
+
+.iso-list li {
+    margin-bottom: 8px;
+}
+
+.iso-image-placeholder {
+    flex: 1;
+    background-color: #dbeafe;
+    min-height: 350px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #1e3a8a;
+    font-weight: bold;
+}
+
+/* ---------------------------------------------------
+6. CTA BANNER STYLES (Join the Future of Smart Farming)
+------------------------------------------------------ */
+.cta-section {
+    padding: 80px 20px;
+    background-color: #f7f7f7; 
+    text-align: center;
+}
+
+.cta-container {
+    max-width: 850px; 
+    margin: 0 auto;
+    padding: 50px 30px;
+    border-radius: 20px; 
+    
+    /* GRADIENT BACKGROUND */
+    background-image: linear-gradient(135deg, #a7e0c4, #b2e6d9); 
+    
+    /* Shadow and Hover */
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.cta-container:hover {
+    transform: translateY(-10px) scale(1.01);
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.25); 
+    cursor: pointer;
+}
+
+.cta-title {
+    font-size: 2.25rem;
+    font-weight: 800;
+    color: #1f2937; 
+    margin-bottom: 20px;
+}
+
+.cta-description {
+    font-size: 1.15rem;
+    color: #4b5563; 
+    max-width: 600px;
+    margin: 0 auto 30px auto;
+}
+
+.cta-button {
+    background-color: white; 
+    color: #1f2937; 
+    padding: 12px 35px; 
+    border: 1px solid #d1fae5; 
+    border-radius: 50px; 
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 1.1rem;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+.cta-button:hover {
+    background-color: #f0fdf4; 
+    transform: translateY(-2px); 
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+}
+
+
+/* ---------------------------------------------------
+7. FOOTER STYLES
+------------------------------------------------------ */
+.footer-section {
+    background-color: #0b2241; 
+    color: #ffffff; 
+    padding: 60px 20px 20px 20px; 
+}
+
+.footer-top {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap; 
+    gap: 40px;
+    padding-bottom: 50px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.footer-branding {
+    flex: 1;
+    min-width: 250px;
+}
+
+.footer-logo {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: #10b981; 
+    margin-bottom: 15px;
+}
+
+.footer-tagline {
+    font-size: 2.8rem; 
+    font-weight: 800; 
+    color: #ffffff;
+    line-height: 1.2;
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+.footer-links-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 30px;
+    flex: 2; 
+    min-width: 500px; 
+}
+
+.column-title {
+    font-size: 1.15rem;
+    font-weight: 700; 
+    color: #ffffff;
+    margin-bottom: 25px;
+}
+
+.footer-column ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-column ul li {
+    margin-bottom: 15px; 
+}
+
+.footer-column ul li a, .contact-info a {
+    color: rgba(255, 255, 255, 0.7); 
+    text-decoration: none;
+    font-size: 1rem;
+    transition: color 0.3s ease;
+}
+
+.footer-column ul li a:hover, .contact-info a:hover {
+    color: #10b981; 
+}
+
+.contact-info {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 1rem;
+    margin-bottom: 15px;
+}
+
+/* Footer Bottom (Copyright) */
+.footer-bottom {
+    max-width: 1200px;
+    margin: 20px auto 0 auto;
+    text-align: center;
+    padding-top: 20px;
+}
+
+.footer-copyright {
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.5); 
+    margin: 0;
+}
+
+/* --- Global Media Queries (Unchanged) --- */
+@media (max-width: 768px) {
+    .navbar-links {
+        display: none; 
+    }
+    .navbar-main-box {
+        justify-content: space-between;
+        padding: 8px 20px;
+    }
+    
+    /* Footer Fix */
+    .footer-top {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+    .footer-links-grid {
+        grid-template-columns: repeat(2, 1fr);
+        min-width: unset;
+        width: 100%;
+    }
+    
+    /* Grid Box Fixes */
+    .features-grid-4 {
+        grid-template-columns: 1fr; 
+    }
+}
+/* ---------------------------------------------------
+8. ABOUT PAGE SPECIFIC STYLES (FINAL VERSION)
+------------------------------------------------------ */
+
+/* CRITICAL FIX: Remove top padding so content starts at the top of the screen */
+.about-page-wrapper {
+    padding-top: 0; 
+}
+
+/* About Page Hero Banner - The image container */
+.about-hero-header {
+  /* CRITICAL: Position relative to start at the top edge of the screen */
+  position: relative;
+  top: 0;
+  height: 450px; 
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  overflow: hidden;
+  
+  /* CRITICAL: Must be below the transparent header (z-index: 1000) */
+  z-index: 5; 
+
+  /* Blending gradient and image */
+  background-image:
+    linear-gradient(
+      rgba(0, 0, 0, 0.45),
+      rgba(0, 0, 0, 0.1) 70%, 
+      #ffffff 100% /* Fades smoothly into the white/light background */
+    ),
+    url('/farmer.png'); /* Ensure this path is correct */
+  background-size: cover;
+  background-position: center;
+  /* background-attachment: fixed; */
+}
+
+/* Redundant class, but keeping for reference */
+.about-hero-section {
+    position: relative; 
+    top: 0;
+    z-index: 1; 
+}
+
+.about-hero-content {
+  position: relative;
+  z-index: 10; /* Ensure content is above the image/overlay */
+  max-width: 800px;
+  padding: 0 20px;
+}
+.about-hero-overlay {
+ /* Hiding the overlay as the background-image gradient handles blending */
+ display: none;
+}
+
+@keyframes slideUpFade {
+    0% { opacity: 0; transform: translateY(40px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+.animate-slide-up {
+    animation: slideUpFade 1.3s ease-out forwards;
+}
+
+.about-title-text {
+    font-size: 3.5rem;
+    font-weight: 800;
+    text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.7);
+    margin-bottom: 15px;
+}
+
+.about-subtitle-text {
+    font-size: 1.25rem;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.6);
+    line-height: 1.6;
+    color: #f3f3f3;
+}
+
+/* General Section Styling */
+.about-section-padding {
+    padding: 80px 20px;
+}
+
+.about-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.about-section-heading {
+    text-align: center;
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: #1f2937;
+    margin-bottom: 50px;
+}
+
+/* Team Section Styles */
+.team-simple-box {
+    padding: 40px;
+    border-radius: 12px;
+    background-color: white;
+    
+    /* Box Shadow */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    
+    /* ⭐️ CRITICAL FIX: Add a thick green border on the left */
+    border: 1px solid #eee; /* Existing light border */
+    border-left: 6px solid #10b981; /* New thick green line */
+    
+    /* Optional: If you want it to stand out more */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.team-simple-box:hover {
+    transform: translateY(-4px); /* Slight lift on hover */
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+}
+
+.team-story-text {
+    text-align: left;
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: #4b5563;
+    margin-bottom: 30px;
+}
+
+.team-title {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: #1e3a8a;
+    margin-bottom: 25px;
+    padding-top: 15px;
+    border-top: 1px solid #ddd;
+}
+
+.team-list-simple {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px 40px;
+}
+
+.team-list-simple li {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px dashed #e5e7eb;
+}
+
+.member-name-text {
+    font-weight: 700;
+    color: #1f2937;
+}
+
+.member-role-text {
+    font-size: 0.9rem;
+    color: #666;
+}
+
+
+/* Vision, Mission, Values Grid */
+.about-vision-bg {
+    background-color: #f0f4f8; /* Light blue-gray background */
+}
+
+.vmv-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    text-align: center;
+}
+
+.vmv-card {
+    padding: 40px 20px;
+    border-radius: 12px;
+    background-color: white;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+    
+    /* CRITICAL FIX: Add thick green border on the left (KrishiTantra style) */
+    border: 1px solid #eee; /* Existing light border */
+    border-left: 6px solid #10b981; /* New thick green line */
+}
+
+.vmv-icon {
+    font-size: 3rem;
+    margin-bottom: 20px;
+    /* FIX: Setting a darker color for the icon, similar to the reference image */
+    color: #1f2937; /* Dark Grey/Blue color */
+}
+
+.vmv-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    /* FIX: Setting a darker color for the title, similar to the reference image */
+    color: #1f2937; /* Dark Grey/Blue color */
+    margin-bottom: 15px;
+}
+
+.vmv-card p {
+    font-size: 0.95rem;
+    color: #555;
+    line-height: 1.6;
+}
+
+/* About Page Specific Media Queries */
+@media (max-width: 900px) {
+    .vmv-grid {
+        grid-template-columns: 1fr;
+    }
+    .team-list-simple {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* ---------------------------------------------------
+9. MODAL STYLES (Login/Signup - Unchanged, but complete)
+------------------------------------------------------ */
+/* ========================================================= */
+/* 1. Modal Overlay: Covers the whole screen */
+/* ========================================================= */
+.modal-overlay {
+    position: fixed; 
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.75); 
+    z-index: 1000; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    animation: fadeIn 0.3s ease-out;
+}
+
+/* Optional: Fade-in Keyframes */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* ========================================================= */
+/* 2. Modal Content: The white box holding the form */
+/* ========================================================= */
+.modal-content {
+    background: white;
+    padding: 40px;
+    border-radius: 10px;
+    width: 90%;
+    max-width: 450px; 
+    position: relative;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    animation: popUp 0.3s ease-out;
+}
+
+/* Optional: Pop-up Keyframes */
+@keyframes popUp {
+    from { transform: scale(0.9); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+/* ========================================================= */
+/* 3. Form Elements and Inputs */
+/* ========================================================= */
+.modal-content h2 {
+    margin-top: 0;
+    margin-bottom: 25px;
+    text-align: center;
+    color: #333;
+    font-size: 1.8rem;
+}
+
+/* Styling for all inputs and the language select */
+.modal-content input, 
+.modal-content select { 
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box; 
+    font-size: 16px;
+}
+
+/* Style for the submit button */
+.modal-content button[type="submit"] {
+    width: 100%;
+    padding: 12px;
+    background-color: #28a745; 
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background-color 0.2s;
+}
+
+.modal-content button[type="submit"]:hover {
+    background-color: #1e7e34; 
+}
+
+/* ========================================================= */
+/* 4. Close Button and Toggle Link */
+/* ========================================================= */
+.close-button {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    background: none;
+    border: none;
+    font-size: 30px;
+    color: #aaa;
+    cursor: pointer;
+    line-height: 1; 
+}
+
+.close-button:hover {
+    color: #777;
+}
+
+.modal-content p {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 0.9rem;
+    color: #555;
+}
+
+.toggle-button {
+    background: none;
+    border: none;
+    color: #007bff; 
+    cursor: pointer;
+    margin-left: 5px;
+    padding: 0;
+    font-weight: 600;
+    text-decoration: underline;
+}
+
+.toggle-button:hover {
+    color: #0056b3;
+}
+/* src/sections/ContactUsPage.css */
+.get-in-touch-header {
+    height: 65vh; /* Height to cover boxes */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white; 
+    
+    /* 🛑 FIX 1: Sirf Background Image set karein. Koi Gradient nahi. */
+    background: url('/connectwithus.png') no-repeat center center / cover; 
+    
+    padding: 0 20px;
+    position: relative;
+    z-index: 1; 
+    overflow: hidden; /* Ensure pseudo elements stay within bounds */
+}
+.get-in-touch-header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.45); /* Normal dark overlay */
+    z-index: 2;
+}
+.get-in-touch-header::after {
+    content: '';
+    position: absolute;
+    bottom: -1px; /* -1px to cover the sharp border line */
+    left: 0;
+    right: 0;
+    height: 35%; /* Height of the fade zone (35% area mein fade hoga) */
+    
+    /* Linear Gradient: Upar se transparent shuru hoga aur neeche aate hi white ho jayega */
+    background: linear-gradient(
+        to bottom, 
+        rgba(255, 255, 255, 0) 0%, /* Transparent at the top of the fade zone */
+        rgba(255, 255, 255, 0.8) 50%, /* Gradually turning white */
+        rgba(255, 255, 255, 1) 100% /* Fully white at the bottom */
+    );
+    
+    z-index: 4; /* Boxes (z-index: 4) ke neeche aur text (z-index: 3) ke upar ho */
+}
+
+/* Text ko Z-index 3 denge, taaki woh dark overlay (z-index 2) ke upar dikhe */
+.get-in-touch-header h1,
+.get-in-touch-header p {
+    z-index: 3; 
+    margin: 0;
+}
+/* Background image ke upar halka dark overlay */
+/* .get-in-touch-header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.45); /* Dark overlay for text readability */
+    
+
+.get-in-touch-header h1,
+.get-in-touch-header p {
+    z-index: 3; /* Ensure text is above overlay */
+    margin: 0;
+}
+
+.get-in-touch-header h1 {
+    font-size: 3.5rem;
+    margin-bottom: 10px;
+}
+.contact-info-section {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    padding: 50px 20px;
+    margin-top: -120px; /* Header ki height badhane ke baad, is value ko adjust karein */
+    z-index: 4; /* Ensures boxes are above header overlay */
+    position: relative;
+    flex-wrap: wrap; /* Responsiveness ke liye */
+}
+
+.contact-box {
+    background: white;
+    border-radius: 12px; /* Thoda zyada rounded corners */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1); /* Softer, more prominent shadow */
+    padding: 35px 30px; /* Thodi zyada padding */
+    text-align: center;
+    flex: 1;
+    min-width: 280px; /* Mobile par stack hone se pehle min width */
+    max-width: 380px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease; /* Smooth transition for hover effects */
+    cursor: pointer; /* Pointer jaisa dikhe */
+    border: 1px solid #eee; /* Halka border */
+}
+.contact-box:hover {
+    transform: translateY(-8px) scale(1.02); /* Thoda upar uthe aur zoom ho */
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.15); /* Hover par zyada shadow */
+}
+.contact-box .icon {
+    font-size: 3.5rem; /* Icons ka size badhaya */
+    color: var(--primary-color); /* Green color for icons */
+    margin-bottom: 20px; /* Icons ke neeche thodi jagah */
+    display: block; /* Center align karne ke liye */
+    line-height: 1; /* Icon ke line height ko control kare */
+}
+
+.contact-box h3 {
+    margin-top: 0;
+    color: var(--secondary-color);
+    font-size: 1.5rem; /* Heading ka size */
+    margin-bottom: 10px;
+}
+.contact-box p {
+    font-size: 1rem;
+    color: #666; /* Light gray text */
+    line-height: 1.5;
+}
+.contact-form-section {
+    padding: 80px 20px; /* Increased padding */
+    max-width: 800px; /* Wider form for better layout */
+    margin: 0 auto;
+    background-color: var(--light-bg); /* Match body background */
+}
+@media (max-width: 768px) {
+    .contact-info-section {
+        flex-direction: column;
+        align-items: center;
+        gap: 25px; /* Mobile par bhi thoda gap rahe */
+        margin-top: -80px; /* Adjust if header height is smaller on mobile */
+    }
+
+    .contact-box {
+        max-width: 90%; /* Mobile par full width ke kareeb */
+        min-width: unset; /* Override min-width for mobile */
+    }
+}
+
+.contact-form-section h2 {
+    text-align: center;
+    margin-bottom: 50px;
+    font-size: 2.5rem; /* Larger heading */
+    font-weight: 700;
+    color: var(--secondary-color);
+}
+
+.contact-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px; 
+    background: rgb(222, 219, 219);
+    padding: 50px; 
+    border-radius: 15px; 
+    transition: box-shadow 0.3s ease;
+
+    /* 🛑 FIX 1: Thicker Green Left Border (Matching the About Us box) */
+    border-left: 10px solid var(--primary-color); 
+    
+    /* 🛑 FIX 2: Adjusted Box Shadow for a clean look */
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.08); /* Lighter shadow for elegant lift */
+}
+.contact-form input,
+.contact-form select,
+.contact-form textarea {
+    padding: 14px 18px; /* Improved padding */
+    border: 1px solid #00d33f; /* Lighter border */
+    border-radius: 8px;
+    font-size: 1rem;
+    width: 100%;
+    box-sizing: border-box;
+    transition: border-color 0.3s, box-shadow 0.3s;
+    background-color: #f9f9f9; /* Slightly off-white background for inputs */
+}
+.contact-form input:focus,
+.contact-form select:focus,
+.contact-form textarea:focus {
+    border-color: var(--primary-color); /* Green border on focus */
+    box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.2); /* Soft green glow */
+    outline: none;
+    background-color: white;
+}
+
+.contact-form textarea {
+    grid-column: 1 / -1; /* Full width for message */
+    resize: vertical;
+    min-height: 150px; /* Minimum height for the text area */
+}
+
+.captcha-placeholder {
+    /* grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    margin-top: 5px; */
+    display: none;
+}
+
+.contact-form button[type="submit"] {
+    grid-column: 1 / -1;
+    background-color: var(--primary-color); 
+    color: white;
+    padding: 15px 35px;
+    border: none;
+    border-radius: 8px; /* Match input border radius */
+    cursor: pointer;
+    font-size: 1.15rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    transition: background-color 0.3s, transform 0.2s;
+    margin-top: 15px;
+}
+
+.contact-form button[type="submit"]:hover {
+    background-color: #45a049;
+    transform: translateY(-2px); /* Slight lift on hover */
+}
+@media (max-width: 650px) {
+    .contact-form {
+        grid-template-columns: 1fr; /* Stack inputs vertically on mobile */
+        padding: 30px;
+    }
+}
+
+/* ======================================= */
+/* 4. FAQ SECTION STYLES (Accordion) */
+/* ======================================= */
+
+.faq-container {
+    padding: 50px 20px;
+    max-width: 900px;
+    margin: 0 auto 80px;
+}
+
+.faq-container h2 {
+    text-align: center;
+    margin-bottom: 40px;
+    font-size: 2rem;
+    color: var(--secondary-color);
+}
+
+.faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.faq-item {
+    border: 1px solid #eee;
+    border-radius: 8px;
+    background-color: white;
+    transition: box-shadow 0.3s;
+}
+
+.faq-item:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.faq-question {
+    width: 100%;
+    text-align: left;
+    padding: 18px 25px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    background: none;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--secondary-color);
+    outline: none;
+}
+
+.faq-answer {
+    padding: 0 25px 20px;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #555;
+    /* Optional: Add a smooth animation/transition for the answer if using a library */
+}
+
+.faq-question .arrow {
+    transition: transform 0.3s ease;
+    font-size: 0.8rem;
+    margin-left: 10px;
+}
+
+.faq-question .arrow.open {
+    transform: rotate(180deg);
+}
+
+
+/* ======================================= */
+/* FOOTER STYLES (Agar Footer ka CSS index.css mein hai) */
+/* ======================================= */
+
+.krishisathi-footer {
+    background-color: #0d1a26; /* Dark background */
+    color: #ffffff;
+    padding: 60px 20px 20px;
+}
+
+.krishisathi-footer a {
+    color: #cccccc; /* Light gray links */
+}
+/* ... (Rest of your footer styles here) ... */
+
+
+/* ======================================= */
+/* RESPONSIVENESS */
+/* ======================================= */
+
+@media (max-width: 768px) {
+    .contact-info-section {
+        flex-direction: column;
+        align-items: center;
+        margin-top: 0;
+    }
+
+    .contact-form {
+        grid-template-columns: 1fr;
+    }
+}
